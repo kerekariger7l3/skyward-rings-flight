@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyward Rings — Dawn Patrol</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+
+<div id="menu" class="overlay">
+  <div class="card">
+    <div class="kicker">A GOLDEN-HOUR FLIGHT OVER THE ISLE OF AURELIA</div>
+    <h1>SKYWARD RINGS</h1>
+    <div class="subtitle">— Dawn Patrol —</div>
+    <p class="brief">Take off from the valley strip, thread all <b>8 glowing rings</b>
+      around the island, then bring her home and grease the landing.
+      Watch your airspeed in the turns — she will stall.</p>
+    <div class="controls">
+      <div><span>Shift / Ctrl</span>Throttle</div>
+      <div><span>Arrow keys</span>Roll &amp; pitch (pull Down to climb)</div>
+      <div><span>A / D</span>Rudder &amp; ground steering</div>
+      <div><span>F</span>Flaps</div>
+      <div><span>G</span>Landing gear</div>
+      <div><span>B / Space</span>Wheel brakes</div>
+      <div><span>C</span>Camera: chase / cockpit / orbit</div>
+      <div><span>T</span>Mouse steering</div>
+      <div><span>P · M · R · H</span>Pause · mute · restart · help</div>
+    </div>
+    <button id="startBtn">▶&nbsp; Start engine</button>
+    <div class="hint">Press <b>Enter</b> or click to fly · best score <span id="bestScore">—</span></div>
+  </div>
+</div>
+
+<div id="endcard" class="overlay hidden">
+  <div class="card">
+    <div class="kicker" id="endKicker">MISSION COMPLETE</div>
+    <h1 id="endTitle">Dawn Patrol</h1>
+    <div id="endGrade" class="grade">S</div>
+    <p class="brief" id="endText"></p>
+    <div class="stats" id="endStats"></div>
+    <button id="againBtn">↻&nbsp; Fly again</button>
+    <div class="hint">Press <b>R</b> to restart</div>
+  </div>
+</div>
+
+<div id="paused" class="overlay hidden">
+  <div class="card small">
+    <h1>Paused</h1>
+    <p class="brief">Press <b>P</b> to resume · <b>R</b> to restart · <b>H</b> for help</p>
+  </div>
+</div>
+
+<div id="help" class="overlay hidden">
+  <div class="card">
+    <div class="kicker">PILOT'S NOTES</div>
+    <h1 class="small-h">How to fly</h1>
+    <p class="brief left">
+      <b>Take off:</b> full throttle (hold Shift), steer with A/D, pull ↓ gently past 60 kt.<br>
+      <b>Rings:</b> follow the gold beacon and the HUD marker; fly through each hoop in order.<br>
+      <b>Stall:</b> below ~48 kt the nose drops — lower the nose and add power.<br>
+      <b>Landing:</b> gear down (G), flaps (F), ~70 kt on final, flare gently over the numbers.
+      The PAPI lights beside the runway show white-white-red-red on a good glidepath.<br>
+      <b>Scoring:</b> 1,000 per ring, up to 1,000 for the landing, plus a time bonus.
+    </p>
+    <div class="controls">
+      <div><span>Shift / Ctrl</span>Throttle up / down</div>
+      <div><span>Arrows</span>Pitch &amp; roll</div>
+      <div><span>A / D</span>Rudder</div>
+      <div><span>F · G · B</span>Flaps · gear · brakes</div>
+      <div><span>C · T</span>Camera · mouse steering</div>
+      <div><span>P · M · R</span>Pause · mute · restart</div>
+    </div>
+    <div class="hint">Press <b>H</b> to close</div>
+  </div>
+</div>
+
+<script src="src/config.js"></script>
+<script src="src/math3d.js"></script>
+<script src="src/geo.js"></script>
+<script src="src/flight.js"></script>
+<script src="src/terrain.js"></script>
+<script src="src/aircraft.js"></script>
+<script src="src/render.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/input.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
